@@ -9,8 +9,20 @@ import { ProductsComponent } from './modules/products/components/products/produc
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
-  { path: 'customers', component: CustomersComponent },
-  { path: 'products', component: ProductsComponent },
+  {
+    path: 'customers',
+    loadChildren: () =>
+      import('../app/modules/customers/customers.module').then(
+        (m) => m.CustomersModule
+      ),
+  },
+  {
+    path: 'products',
+    loadChildren: () =>
+      import('../app/modules/products/products.module').then(
+        (m) => m.ProductsModule
+      ),
+  },
 ];
 
 @NgModule({
